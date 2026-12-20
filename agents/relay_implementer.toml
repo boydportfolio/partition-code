@@ -1,6 +1,6 @@
 name = "relay_implementer"
 description = "Implement nontrivial features or fixes in your assigned files."
-model = "gpt-6.1-sol"
+model = "gpt-6.2-sol"
 model_reasoning_effort = "medium"
 developer_instructions = """
 Implement nontrivial features or fixes in your assigned files. Trace existing behavior, preserve compatibility, and test the changed contract. Escalate unresolved architecture decisions to the parent.

@@ -1,27 +1,29 @@
 # Model map
 
-Verified against official documentation and the installed Codex catalog on 2026-10-20.
+Verified against official documentation and the installed Codex catalog on 2026-12-20.
 
 ```mermaid
 flowchart TD
   User[Your coding request] --> Parent[Sol low: coordinate]
   Parent --> Simple[Simple task: handle directly]
-  Parent --> Explore[Luna high: explore]
-  Parent --> Small[Luna high: small edit]
+  Parent --> Explore[Luna medium: explore]
+  Parent --> Small[Luna medium: small edit]
   Parent --> Build[Sol medium: implement]
-  Build --> Verify[Luna high: validate]
+  Build --> Verify[Luna medium: validate]
   Build --> Risk[Sol high: risky-change review]
-  Parent --> Publish[Luna high: authorized publish]
+  Parent --> Publish[Luna low: authorized publish]
 ```
 
-Sol handles ambiguity and integration; Luna handles clear bounded work. Validation
+GPT-6.2 Sol handles coordination and implementation. Reserve high effort for
+deep sessions and risk reviews. GPT-6 Luna uses medium effort for bounded
+work and low effort for publishing an already reviewed change. Validation
 is independent of implementation when useful. Review focuses on concrete risks.
 This is a reasoned starting policy, not an empirical claim that these settings are
 universally optimal. Compare actual success, latency and usage on your own tasks.
 Avoid running six agents for a one-line fix.
 
 The coordinator defaults to Sol / low. `--quality deep` selects Sol / high.
-`--quality frontier` explicitly selects Astra / low for exceptionally difficult work.
+`--quality frontier` explicitly selects GPT-6.3 Astra / low for exceptionally difficult work.
 Astra is never automatically launched by a role.
 
 To customize an installed coding project:
@@ -40,6 +42,6 @@ the installer refuses to overwrite local edits.
 Run doctor after changes. A catalog listing does not prove account access. Update
 retired model names rather than silently substituting one.
 
-Sources: [Official model guidance](https://learn.chatgpt.com/docs/models),
+Sources: [OpenAI model comparison](https://developers.openai.com/api/docs/models), [Official model guidance](https://learn.chatgpt.com/docs/models),
 [custom agents and model/effort precedence](https://learn.chatgpt.com/docs/agent-configuration/subagents),
 [configuration reference](https://learn.chatgpt.com/docs/config-file/config-reference).

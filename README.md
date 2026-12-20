@@ -17,12 +17,12 @@ focused help when useful, and brings the work back together into one answer.
 
 ```mermaid
 flowchart LR
-    Request["Your coding task"] --> Coordinator["Coordinator<br/>gpt-6.1-sol · low<br/>Scope, plan, and route"]
+    Request["Your coding task"] --> Coordinator["Coordinator<br/>gpt-6.2-sol · low<br/>Scope, plan, and route"]
 
     subgraph Helpers["Optional specialists · max 2 concurrent workers"]
-        Explore["Explorer<br/>gpt-6-luna · high"]
-        Change["Quick<br/>gpt-6-luna · high<br/><br/>Implementer<br/>gpt-6.1-sol<br/>medium effort"]
-        Check["Validator<br/>gpt-6-luna · high<br/><br/>Reviewer<br/>gpt-6.1-sol · high"]
+        Explore["Explorer<br/>gpt-6-luna · medium"]
+        Change["Quick<br/>gpt-6-luna · medium<br/><br/>Implementer<br/>gpt-6.2-sol<br/>medium effort"]
+        Check["Validator<br/>gpt-6-luna · medium<br/><br/>Reviewer<br/>gpt-6.2-sol · high"]
     end
 
     Coordinator --> Explore
@@ -32,9 +32,9 @@ flowchart LR
     Explore --> Integrate
     Change --> Integrate
     Check --> Integrate
-    Integrate["Coordinator<br/>gpt-6.1-sol · low<br/>Integrate and resolve findings"]
+    Integrate["Coordinator<br/>gpt-6.2-sol · low<br/>Integrate and resolve findings"]
     Integrate --> Answer["Result + verification"]
-    Integrate -.->|Authorized publishing| Publish["Publisher<br/>gpt-6-luna · high<br/>Commit and push"]
+    Integrate -.->|Authorized publishing| Publish["Publisher<br/>gpt-6-luna · low<br/>Commit and push"]
     Publish --> Answer
 
     classDef coordinator fill:#29204a,stroke:#9b87f5,color:#fff
@@ -46,8 +46,8 @@ flowchart LR
 ```
 
 **Labels show model ID and reasoning effort from the repository defaults.**
-`--quality deep` changes the coordinator to `gpt-6.1-sol / high`;
-`--quality frontier` explicitly selects `gpt-6-astra / low`. Worker models stay
+`--quality deep` changes the coordinator to `gpt-6.2-sol / high`;
+`--quality frontier` explicitly selects `gpt-6.3-astra / low`. Worker models stay
 configured separately in `agents/*.toml`.
 
 For example, a bug fix might use an **Explorer** to locate the cause, an
@@ -100,13 +100,13 @@ Keep this cloned repository in place; the Mac launcher runs the code from that c
 
 | Work | Role | Model / effort |
 | --- | --- | --- |
-| Planning and integration | Coordinator | GPT-6.1 Sol / low |
-| Repository discovery | relay_explorer | GPT-6 Luna / high |
-| Small, clear edits | relay_quick | GPT-6 Luna / high |
-| Larger features and fixes | relay_implementer | GPT-6.1 Sol / medium |
-| Independent checks | relay_validator | GPT-6 Luna / high |
-| Changes needing closer review | relay_reviewer | GPT-6.1 Sol / high |
-| Authorized commits and pushes | relay_publisher | GPT-6 Luna / high |
+| Planning and integration | Coordinator | GPT-6.2 Sol / low |
+| Repository discovery | relay_explorer | GPT-6 Luna / medium |
+| Small, clear edits | relay_quick | GPT-6 Luna / medium |
+| Larger features and fixes | relay_implementer | GPT-6.2 Sol / medium |
+| Independent checks | relay_validator | GPT-6 Luna / medium |
+| Changes needing closer review | relay_reviewer | GPT-6.2 Sol / high |
+| Authorized commits and pushes | relay_publisher | GPT-6 Luna / low |
 
 These are starting defaults. [MODEL_MAP.md](MODEL_MAP.md) explains the choices and
 how to change them; [ROUTING.md](ROUTING.md) describes when each role is useful.
