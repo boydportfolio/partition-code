@@ -17,22 +17,28 @@ focused help when useful, and brings the work back together into one answer.
 
 ```mermaid
 flowchart LR
-    Request["Your coding task"] --> Coordinator["Coordinator<br/>gpt-6.2-sol · low<br/>Scope, plan, and route"]
+    Request["Your coding task"] --> Coordinator["Coordinator<br/>default: gpt-6.2-sol · low<br/>deep: gpt-6.2-sol · high<br/>frontier: gpt-6.3-astra · low"]
 
     subgraph Helpers["Optional specialists · max 2 concurrent workers"]
         Explore["Explorer<br/>gpt-6-luna · medium"]
-        Change["Quick<br/>gpt-6-luna · medium<br/><br/>Implementer<br/>gpt-6.2-sol<br/>medium effort"]
-        Check["Validator<br/>gpt-6-luna · medium<br/><br/>Reviewer<br/>gpt-6.2-sol · high"]
+        Quick["Quick<br/>gpt-6-luna · medium"]
+        Implement["Implementer<br/>gpt-6.2-sol · medium"]
+        Validate["Validator<br/>gpt-6-luna · medium"]
+        Review["Reviewer<br/>gpt-6.2-sol · high"]
     end
 
     Coordinator --> Explore
-    Coordinator --> Change
-    Coordinator --> Check
+    Coordinator --> Quick
+    Coordinator --> Implement
+    Coordinator --> Validate
+    Coordinator --> Review
     Coordinator -->|Small tasks: direct| Integrate
     Explore --> Integrate
-    Change --> Integrate
-    Check --> Integrate
-    Integrate["Coordinator<br/>gpt-6.2-sol · low<br/>Integrate and resolve findings"]
+    Quick --> Integrate
+    Implement --> Integrate
+    Validate --> Integrate
+    Review --> Integrate
+    Integrate["Coordinator<br/>Integrate and resolve findings"]
     Integrate --> Answer["Result + verification"]
     Integrate -.->|Authorized publishing| Publish["Publisher<br/>gpt-6-luna · low<br/>Commit and push"]
     Publish --> Answer
@@ -41,13 +47,12 @@ flowchart LR
     classDef helper fill:#152d3b,stroke:#60b6d8,color:#fff
     classDef outcome fill:#173b30,stroke:#6dc9a2,color:#fff
     class Coordinator,Integrate coordinator
-    class Explore,Change,Check,Publish helper
+    class Explore,Quick,Implement,Validate,Review,Publish helper
     class Answer outcome
 ```
 
 **Labels show model ID and reasoning effort from the repository defaults.**
-`--quality deep` changes the coordinator to `gpt-6.2-sol / high`;
-`--quality frontier` explicitly selects `gpt-6.3-astra / low`. Worker models stay
+The selected coordinator model also handles integration. Worker models stay
 configured separately in `agents/*.toml`.
 
 For example, a bug fix might use an **Explorer** to locate the cause, an
